@@ -29,6 +29,8 @@ def _normalize_database_url(raw_url: str) -> tuple[str, dict]:
         query_params.pop("channel_binding", None)
         if sslmode and sslmode != "disable":
             connect_args["ssl"] = "require"
+        # PgBouncer (-pooler) compatibility on Neon/Supabase
+        connect_args["statement_cache_size"] = 0
         clean_query = urlencode(query_params)
         url = urlunsplit((parts.scheme, parts.netloc, parts.path, clean_query, parts.fragment))
 
