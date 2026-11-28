@@ -7,3 +7,4 @@ __pycache__/
 *.db-journal
 *.sqlite3
 temp_audio/
+upload_to_github.bat
